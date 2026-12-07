@@ -402,7 +402,7 @@ E2 도 같은 처리를 해 뒀다. 스타일 규칙은 **494개 전부 이식�
 | `data-rooms-submenu`                  | ROOMS `.depth_box` / aside `.depth_list`         | `customFields.roomtypes[]`                     | `미리보기` li 뒤에 `data-generated="room"` 으로 추가                                   |
 | `data-special-submenu`                | SPECIAL `.depth_box` / aside `.depth_list`       | `property.facilities[]`                        | 컨테이너를 비우고 전량 생성                                                            |
 | `data-booking-link`                   | 헤더 예약 버튼 / RESERVE `depth1_a` / `예약하기` | `property.realtimeBookingId`                   | URL 형태일 때만 `href` 주입, 아니면 `#!` 유지                                          |
-| `data-ybs-button` / `data-ybs-wrap`   | `.btn_reserve` (감싼 `span.ybs_wrap`)            | `property.ybsId`                               | 없으면 `span` 째 숨김. 링크는 `https://www.yapen.co.kr/external?ypIdx={ybsId}`         |
+| `data-ybs-button` / `data-ybs-wrap`   | 헤더 `.btn_reserve`(감싼 `span.ybs_wrap`) + 푸터 `a.privacy` 「야놀자 YBS」| `property.ybsId`                               | 없으면 `span` 째 숨김. 링크는 `https://www.yapen.co.kr/external?ypIdx={ybsId}`         |
 | `data-menu-id="layout-map"`           | ROOMS `미리보기` li                              | `pages.layoutMap.sections[0].enabled`          | `false` 면 li 숨김                                                                     |
 | `data-rooms-link`                     | 대메뉴 ROOMS 링크                                | `pages.layoutMap.sections[0].enabled`          | 켜짐 → `layout-map.html` / 꺼짐 → 첫 객실 상세                                          |
 | `data-travel-menu`                    | TRAVEL `li` / aside 블록                         | `pages.nearbyAttractions.sections[0].enabled`  | `false` 면 숨김                                                                        |
@@ -542,7 +542,7 @@ and we hope to see you again.
 | ----------- | --------------- |
 | `hero`      | `.main_visual`  |
 | `essence`   | `.main_bnr01`   |
-| `signature` | `.main_bnr02`   |
+| `signature` | `.main_bnr02` + `.vimeoWrap` 인트로 영상 (videos/mediaType 만 겸용) |
 | `gallery`   | `.main_about`   |
 | `closing`   | `.main_reserve` |
 
@@ -554,6 +554,7 @@ and we hope to see you again.
 
 | `data-*`                              | 요소                           | JSON 경로                                | 폴백                                               |
 | ------------------------------------- | ------------------------------ | ---------------------------------------- | -------------------------------------------------- |
+| `data-index-hero-video-wrap` / `-video` | `.vimeoWrap` / `video` (히어로 위 밴드) | `signature.videos[0]` | `signature.mediaType !== 'video'` 이면 `.vimeoWrap` 째 숨김 (원본 yeosumystay.com) |
 | `data-index-hero-title`               | `.visual_txt strong`           | `hero.title`                             | `customFields.property.nameEn` → `property.nameEn` |
 | `data-index-hero-description`         | `.visual_txt p`                | `hero.description`                       | **폴백 없음** — 비면 `<p>` 째 숨김                 |
 | `data-index-hero-slides`              | `.main_visual .swiper-wrapper` | `hero.images[isSelected]` (배경 `cover`) | placeholder 슬라이드 1장                           |
